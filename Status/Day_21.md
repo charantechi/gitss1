@@ -19,7 +19,6 @@ li = [12,24,35,70,88,120,155]
 li = [x for (i,x) in enumerate(li) if i not in (0,4,5)]
 print li
 ```
-
 ---
 
 **My Solution: Python 3**
@@ -28,6 +27,14 @@ print li
 li = [12,24,35,70,88,120,155]
 li = [li[i] for i in range(len(li)) if i not in (0,4,5)]
 print(li)
+```
+---
+```python
+'''Solution by: pratikb0501
+'''
+li = [12, 24, 35, 70, 88, 120, 155]
+print(list(j for i, j in enumerate(li) if i != 0 and i != 4 and i != 5))
+
 ```
 
 ---
@@ -212,7 +219,31 @@ aFemale= Female()
 print aMale.getGender()
 print aFemale.getGender()
 ```
+---
+```python
+'''Solution by: popomaticbubble
+'''
+class Person(object):
+    def __init__(self):
+	self.gender = "unknown"
 
+    def getGender(self):
+	print(self.gender)
+
+class Male(Person):
+    def __init__(self):
+	self.gender = "Male"
+
+class Female(Person):
+    def __init__(self):
+	self.gender = "Female"
+
+sharon = Female()
+doug = Male()
+sharon.getGender()
+doug.getGender()
+
+```
 ---
 
 [**_go to previous day_**](https://github.com/darkprinx/100-plus-Python-programming-exercises-extended/blob/master/Status/Day_20.md "Day 20")

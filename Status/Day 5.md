@@ -57,6 +57,16 @@ seq = [str(i) for i in seq]   # All the integers are converted to string to be a
 print(",".join(seq))
 ```
 
+
+```python
+'''Solution by: Jack'''
+seq = input().split(',') 
+lst = [int(i) for i in seq]
+def flt(i):                                           #Define a filter function
+    return i % 2 != 0
+result_l = [str(i * i) for i in filter(flt,lst)]      
+print(",".join(result_l))
+```
 ---
 
 **_There were a mistake in the the test case and the solution's whice were notified and fixed with the help of @dwedigital. My warm thanks to him._**
@@ -195,7 +205,41 @@ while True:
 lst = list(int(i[2:]) if i[0] == 'D' else -int(i[2:]) for i in lines)
 print(sum(lst))
 ```
+---
+```python
+'''Solution by: popomaticbubble 
+'''
+transactions = []
 
+while True:
+    text = input("> ")
+    if text:
+    	text = text.strip('D ')
+    	text = text.replace('W ', '-')
+    	transactions.append(text)
+    else: 
+		break	
+		
+transactions = (int(i) for i in transactions)
+balance = sum(transactions)
+print(f"Balance is {balance}")
+```
+---
+```python
+'''Solution by: ChichiLovesDonkeys
+'''
+
+money = 0
+while 1:
+    trans = input().split(' ')
+    if trans[0] == 'D':
+        money = money + int(trans[1])
+    elif trans[0] == 'W':
+        money = money - int(trans[1])
+    elif input() == '':
+        break
+    print(f'Your current balance is: {money}')
+```
 ---
 
 [**_go to previous day_**](https://github.com/darkprinx/100-plus-Python-programming-exercises-extended/blob/master/Status/Day%204.md "Day 4")

@@ -4,6 +4,19 @@
 
 > **_Define a class with a generator which can iterate the numbers, which are divisible by 7, between a given range 0 and n._**
 
+> **_Suppose the following input is supplied to the program:_**
+
+```
+7
+```
+
+> **_Then, the output should be:_**
+
+```
+0
+7
+14
+```
 ---
 
 ### Hints:
@@ -40,7 +53,7 @@ for i in MyGen().by_seven( int(input('Please enter a number... ')) ):
 class Divisible:
 
     def by_seven(self, n):
-        for number in range(n + 1):
+        for number in range(1,n + 1):
             if number % 7 == 0: yield number
 
 
@@ -141,7 +154,30 @@ while True:
 dist = round(math.sqrt(x**2 + y**2))  # euclidean distance = square root of (x^2+y^2) and rounding it to nearest integer
 print(dist)
 ```
+---
+```python
+'''Solution by: pratikb0501
+'''
 
+from math import sqrt
+lst = []
+position = [0,0]
+while True:
+    a = input()
+    if not a:
+        break
+    lst.append(a)
+for i in lst:
+    if 'UP' in i:
+        position[0] -= int(i.strip('UP '))
+    if 'DOWN' in i:
+        position[0] += int(i.strip('DOWN '))
+    if 'LEFT' in i:
+        position[1] -= int(i.strip('LEFT '))
+    if 'RIGHT' in i:
+        position[1] += int(i.strip('RIGHT '))
+print(round(sqrt(position[1] ** 2 + position[0] ** 2)))
+```
 ---
 
 [**_go to previous day_**](https://github.com/darkprinx/100-plus-Python-programming-exercises-extended/blob/master/Status/Day%206.md "Day 6")

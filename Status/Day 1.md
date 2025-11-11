@@ -103,7 +103,37 @@ print fact(x)
   print(shortFact(n))
 
   ```
+---
+```python
+'''Solution by: minnielahoti
+'''
 
+while True:
+try:
+    num = int(input("Enter a number: "))
+    break
+except ValueError as err:
+    print(err)
+
+org = num
+fact = 1
+while num:
+    fact = num * fact
+    num = num - 1
+print(f'the factorial of {org} is {fact}')
+```
+---
+```python
+'''Soltuion by: KruthikaSR
+'''
+from functools import reduce
+
+def fun(acc, item):
+	return acc*item
+
+num = int(input())
+print(reduce(fun,range(1, num+1), 1))
+```
 ---
 
 # Question 3
@@ -155,9 +185,35 @@ n = int(input())
 ans={i : i*i for i in range(1,n+1)}
 print(ans)
 ```
-
 ---
+```python
+'''Solution by: minnielahoti
+   Corrected by: TheNobleKnight 
+'''
 
+try:
+    num = int(input("Enter a number: "))
+except ValueError as err:
+    print(err)
+
+dictio = dict()
+for item in range(num+1):
+    if item == 0:
+        continue
+    else:
+	dictio[item] = item * item
+print(dictio)
+```
+---
+```python
+'''Solution by: yurbika
+   Corrected by: developer-47
+'''
+
+num = int(input("Number: "))
+print(dict(enumerate([i*i for i in range(1, num+1)], 1)))
+```
+---
 ## Conclusion
 
 **_These was the solved problems of day 1. The above problems are very easy for the basic syntex learners.I have shown some easy ways of coding in my solutions. Lets see how to face and attack new problems in the next day._**

@@ -45,7 +45,12 @@ tpl = tuple(lst)          # tuple method converts list to tuple
 print(lst)
 print(tpl)
 ```
-
+---
+```python 
+'''solution by: minnielahoti
+'''
+print(tuple(input("Enter a series of numbers separated by a comma :").split(',')))
+```
 ---
 
 # Question 5
@@ -89,9 +94,6 @@ str_obj.print_string()
 
 ```python
 class IOstring():
-    def __init__(self):
-        pass
-
     def get_string(self):
         self.s = input()
 
@@ -215,7 +217,30 @@ D = input().split(',')
 D = list(map(calc,D))   # applying calc function on D and storing as a list
 print(",".join(D))
 ```
+---
+```python
+'''Solution by: parian5
+'''
+from math import sqrt
+C, H = 50, 30
+mylist = input().split(',')
+print(*(round(sqrt(2*C*int(D)/H)) for D in mylist), sep=",")
+```
+---
+```python
 
+'''Solution by: saxenaharsh24
+'''
+
+my_list = [int(x) for x in input('').split(',')]
+C, H, x = 50, 30, []
+
+for D in my_list:
+    Q = ((2*C*D)/H)**(1/2)
+    x.append(round(Q))
+
+print(','.join(map(str, x)))
+```
 ---
 
 # Question 7
@@ -326,6 +351,17 @@ lst = input().split(',')
 lst.sort()
 print(",".join(lst))
 ```
+---
+```python
+'''Solution by Poonam-glitch
+'''
+def my_func(e):
+    return e[0]
+
+my_list = input('Enter a comma separated string: ').split(",")
+my_list.sort(key=my_func)
+print(",".join(my_list))
+```
 
 ---
 
@@ -379,7 +415,7 @@ for sentence in lines:
 ```python
 lst = []
 
-while input():
+while True:
     x = input()
     if len(x)==0:
         break
@@ -401,6 +437,19 @@ def user_input():
 
 for line in map(str.upper, user_input()):
     print(line)
+```
+
+```python
+'''Soltuion by: hajimalung baba
+'''
+def inputs():
+    while True:
+        string = input()
+        if not string:
+            return
+        yield string
+
+print(*(line.upper() for line in inputs()),sep='\n')
 ```
 
 ---

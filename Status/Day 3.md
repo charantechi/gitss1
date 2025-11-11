@@ -65,6 +65,17 @@ print(" ".join(word))
 ```
 
 ---
+```python
+'''Solution by: Sukanya-Mahapatra
+'''
+inp_string = input("Enter string: ").split()
+out_string = []
+for words in inp_string:
+    if words not in out_string:
+        out_string.append(words)
+print(" ".join(sorted(out_string)))
+```
+---
 
 # Question 11
 
@@ -153,6 +164,22 @@ print(",".join(data))
 
 ---
 
+```python
+'''Solution by: nikitaMogilev
+'''
+data = input().split(',')
+data = [num for num in data if int(num, 2) % 5 == 0]
+print(','.join(data))
+```
+
+```python
+'''Solution by: hajimalung baba
+'''
+print(*(binary for binary in input().split(',') if int(binary,base=2)%5==0))
+```
+
+---
+
 # Question 12
 
 ### **Question:**
@@ -213,6 +240,27 @@ print(",".join(lst))
 lst = [str(i) for i in range(1000,3001)]
 lst = list(filter(lambda i:all(ord(j)%2 == 0 for j in i), lst))   # using lambda to define function inside filter function
 print(",".join(lst))
+```
+
+---
+
+```python
+'''Solution by: nikitaMogilev
+'''
+# map() digits of each number with lambda function and check if all() of them even
+# str(num) gives us opportunity to iterate through number by map() and join()
+print(','.join([str(num) for num in range(1000, 3001) if all(map(lambda num: int(num) % 2 == 0, str(num)))]))
+```
+
+```python
+'''Solution by: hajimalung
+'''
+from functools import reduce 
+#using reduce to check if the number has only even digits or not
+def is_even_and(bool_to_compare,num_as_char):
+    return int(num_as_char)%2==0 and bool_to_compare
+
+print(*(i for i in range(1000,3001) if reduce(is_even_and,str(i),True)),sep=',')
 ```
 
 ---
@@ -289,6 +337,48 @@ for i in word:
     elif i.isnumeric(): # returns True if numeric
         digit += 1
 print(f"LETTERS {letter}\n{digits}") # two different types of formating method is shown in both solution
+```
+---
+```python
+''' Solution by: popomaticbubble
+'''
+import re
+
+input_string = input('> ')
+print()
+counter = {"LETTERS":len(re.findall("[a-zA-Z]", input_string)), "NUMBERS":len(re.findall("[0-9]", input_string))}
+
+print(counter)
+```
+---
+```python
+'''Solution by: MarkisLandis
+'''
+
+sen = input("").split(" ")
+alp, digit = 0, 0
+
+for item in sen:
+    lst = [char for char in item]
+    for j in lst:
+        if 64 < ord(j) < 123:
+            alp += 1
+        if j.isdigit():
+            digit += 1
+print(f"LETTERS : {alp} \n DIGITS : {digit}")
+```
+```python
+'''Solution by: hajimalung
+'''
+#using reduce for to count
+from functools import reduce
+
+def count_letters_digits(counters,char_to_check):
+    counters[0] += char_to_check.isalpha()
+    counters[1] += char_to_check.isnumeric()
+    return counters
+
+print('LETTERS {0}\nDIGITS {1}'.format(*reduce(count_letters_digits,input(),[0,0])))
 ```
 
 ---
